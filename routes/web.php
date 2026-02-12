@@ -1,0 +1,20 @@
+<?php
+
+use App\Http\Controllers\Auth\AuthController;
+use Illuminate\Support\Facades\Route;
+use Inertia\Inertia;
+
+Route::middleware('guest')->group(function () {
+    Route::get('/login', [AuthController::class, 'create'])
+        ->name('login');
+
+    Route::post('/login', [AuthController::class, 'auth'])
+        ->name('login.auth');
+});
+
+Route::middleware('auth')->group(function () {
+    Route::get('/', [\App\Http\Controllers\ReviewsController::class, 'index'])->name('home');
+});
+
+require __DIR__.'/settings.php';
+require __DIR__.'/auth.php';
