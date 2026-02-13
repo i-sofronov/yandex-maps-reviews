@@ -4,7 +4,7 @@ import MapsIcon from "@/core/components/ui/icons/MapsIcon.vue";
 import StarIcon from "@/core/components/ui/icons/StarIcon.vue";
 
 const props = defineProps({
-    title: {
+    date: {
         type: String,
         required: true
     },
@@ -18,7 +18,7 @@ const props = defineProps({
     },
     personPhone: {
         type: String,
-        required: true
+        default: null
     },
     text: {
         type: String,
@@ -33,7 +33,7 @@ const props = defineProps({
             <div class="item-reviews__head">
                 <div class="item-reviews__data">
                     <div class="item-reviews__title">
-                        {{ title }}
+                        {{ date }} Филиал 1
                     </div>
                     <div class="item-reviews__icon">
                         <MapsIcon :width="12" :height="15"></MapsIcon>

@@ -29,7 +29,6 @@ const globalApi = {
 
         globalNotification.value = newState
 
-        // Автоскрытие
         const duration = options.duration || 5000
         if (duration > 0) {
             setTimeout(() => {

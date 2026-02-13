@@ -43,7 +43,7 @@ const type = computed(() => notification.value.type)
     bottom: 15px;
     background-color: rgba(241, 241, 241, 0.67);
     backdrop-filter: blur(43px);
-    border-radius: 15px;
+    border-radius: 12px;
     padding: 21px;
     z-index: 9999;
     width: 100%;

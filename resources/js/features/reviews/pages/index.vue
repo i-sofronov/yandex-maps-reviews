@@ -5,6 +5,43 @@ import ReviewItem from "@/features/reviews/components/ReviewsItem.vue";
 import AppLayout from "@/core/components/layouts/AppLayout.vue";
 import StarIcon from "@/core/components/ui/icons/StarIcon.vue";
 import ReviewsEstimation from "@/features/reviews/components/ReviewsEstimation.vue";
+import {PropType} from "vue";
+
+interface ReviewInterface{
+    id: number,
+    yandex_organization_id: number,
+    person_name: string,
+    person_phone: string|null,
+    external_id: number,
+    date: string,
+    estimation: number,
+    text: string
+}
+
+interface PaginationInterface {
+    current_page: number;
+    last_page: number;
+    per_page: number;
+    total: number;
+    links: Array<{ url: string | null; label: string; active: boolean }>;
+}
+
+const props = defineProps({
+    reviews: {
+        type: Array as PropType<ReviewInterface[]>,
+        default: [] as ReviewInterface[]
+    },
+    pagination: {
+        type: Object as PropType<PaginationInterface | null>,
+        default: null,
+    },
+})
+
+const goToPage = (url: string | null) => {
+    if (url) {
+        router.get(url, {}, { preserveState: true, preserveScroll: true });
+    }
+};
 </script>
 
 <template>
@@ -21,9 +58,35 @@ import ReviewsEstimation from "@/features/reviews/components/ReviewsEstimation.v
                 </div>
 
                 <div class="reviews__body">
-                    <div class="reviews__items">
-                        <ReviewItem></ReviewItem>
+                    <div
+                        v-if="reviews && reviews.length > 0"
+                        class="reviews__items">
+                        <ReviewItem
+                            v-for="review in reviews"
+                            :key="review.id"
+                            :date="review.date"
+                            :person-name="review.person_name"
+                            :text="review.text"
+                            :estimation="review.estimation"
+                        ></ReviewItem>
                     </div>
+                    <div
+                        v-else
+                        class="reviews__items --empty">
+                        <p>Сейчас здесь пусто, перейдите в раздел "Настройка" и сохраните ссылку</p>
+                    </div>
+
+                    <nav v-if="pagination && pagination.last_page > 1" class="pagination">
+                        <button
+                            v-for="link in pagination.links"
+                            :key="link.label"
+                            @click="goToPage(link.url)"
+                            :disabled="!link.url || link.active"
+                            class="pagination__link"
+                            :class="{ 'pagination__link--active': link.active }"
+                            v-html="link.label"
+                        />
+                    </nav>
                     <ReviewsEstimation :totalReviews="1145" :mark="4.7"></ReviewsEstimation>
                 </div>
             </div>
@@ -62,6 +125,11 @@ import ReviewsEstimation from "@/features/reviews/components/ReviewsEstimation.v
             display: flex;
             flex-direction: column;
             gap: 20px;
+            width: 100%;
+
+            &.--empty{
+                font-size: 12px;
+            }
         }
     }
 </style>

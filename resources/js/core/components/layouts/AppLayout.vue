@@ -9,13 +9,28 @@
                 </main>
             </div>
         </div>
+
+        <AppFlashHandler />
+
+        <Notification
+            :title="notification.title"
+            :text="notification.text"
+            :type="notification.type"
+            :duration="notification.duration"
+            :show="notification.show"
+        />
     </div>
 </template>
 
 <script setup lang="ts">
 
+import Notification from '@/core/components/ui/notification/AppNotification.vue'
+import AppFlashHandler from '@/core/components/ui/notification/AppFlushHandler.vue'
 import AppHeader from "@/core/components/layouts/AppHeader.vue";
 import AppAside from "@/core/components/layouts/AppAside.vue";
+import { useNotificationProvider } from '@/core/composables/useNotification';
+
+const { notification } = useNotificationProvider()
 
 </script>
 
