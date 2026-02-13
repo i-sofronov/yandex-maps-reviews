@@ -23,11 +23,11 @@ class AuthController extends Controller
     public function auth(Request $request)
     {
         $request->validate([
-            'email' => ['required', 'email', 'max:255'],
+            'login' => ['required', 'string', 'max:255'],
             'password' => ['required', 'string', 'min:6'],
         ]);
 
-        $credentials = $request->only('email', 'password');
+        $credentials = $request->only('login', 'password');
 
         if (!Auth::attempt($credentials, $request->boolean('remember'))) {
             throw ValidationException::withMessages([

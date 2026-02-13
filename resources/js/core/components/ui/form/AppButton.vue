@@ -68,13 +68,14 @@ const emits = defineEmits(['click']);
 .btn {
     outline: none;
     border: 1px solid;
-    border-radius: 8px;
-    padding: 9px 11px;
+    border-radius: 6px;
+    padding: 4px 26px;
     display: flex;
     flex-direction: row;
     gap: 5px;
     align-items: center;
-    font-size: 13px;
+    font-size: 14px;
+    font-weight: 600;
     transition: all .2s linear;
     line-height: 1;
     text-align: center;
@@ -98,8 +99,8 @@ const emits = defineEmits(['click']);
         color: #fff;
 
         &:hover{
-            background-color: #000;
-            border-color:#000;
+            background-color: #2387dc;
+            border-color:#2387dc;
         }
     }
 
@@ -113,7 +114,7 @@ const emits = defineEmits(['click']);
     }
 
     &.--md {
-        padding: 6px 11px;
+        padding: 4px 26px;
         width: fit-content;
     }
 

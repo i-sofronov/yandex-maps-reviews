@@ -39,7 +39,7 @@ const { notification } = useNotificationProvider()
 }
 .__container{
     width: 100%;
-    max-width: 1460px;
+    max-width: 1400px;
     padding: 10px;
     margin: 0 auto;
     height: 100vh;

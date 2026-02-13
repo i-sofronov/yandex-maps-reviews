@@ -7,6 +7,6 @@ use Inertia\Inertia;
 class SettingsController extends Controller
 {
     public function index(){
-        return Inertia::render('reviews/index', []);
+        return Inertia::render('settings/index', []);
     }
 }

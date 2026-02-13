@@ -14,6 +14,8 @@ Route::middleware('guest')->group(function () {
 
 Route::middleware('auth')->group(function () {
     Route::get('/', [\App\Http\Controllers\ReviewsController::class, 'index'])->name('home');
+    Route::get('/reviews', [\App\Http\Controllers\ReviewsController::class, 'index'])->name('home');
+    Route::get('/settings', [\App\Http\Controllers\SettingsController::class, 'index'])->name('settings');
 });
 
 require __DIR__.'/settings.php';

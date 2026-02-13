@@ -73,15 +73,15 @@ function updateValue(event:Event){
 <style scoped lang="scss">
 .form-group{
     &:not(:last-child){
-        margin-bottom: 17px;
+        margin-bottom: 18px;
     }
 
     &__header{
-        margin-bottom: 11px;
+        margin-bottom: 9px;
 
         label{
-            font-weight: 450;
-            font-size: 14px;
+            font-weight: 600;
+            font-size: 12px;
         }
     }
 

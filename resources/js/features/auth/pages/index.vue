@@ -10,19 +10,19 @@
                 <div class="login__body">
                     <form class="login__form form" @submit.prevent="submit">
                         <InputBlock
-                            :label="'Ваша почта'"
-                            :inputType="'email'"
-                            :inputPlaceholder="'E-mail'"
+                            :label="'Ваш логин'"
+                            :inputType="'text'"
+                            :inputPlaceholder="'Логин'"
                             :inputID="'login-email'"
-                            :error="form.errors.email"
-                            v-model="form.email"
+                            :error="errors.login"
+                            v-model="form.login"
                         ></InputBlock>
                         <InputBlock
                             :label="'Ваш пароль'"
                             :inputType="'password'"
                             :inputPlaceholder="'Пароль'"
                             :inputID="'login-password'"
-                            :error="form.errors.password"
+                            :error="errors.password"
                             v-model="form.password"
                         ></InputBlock>
 
@@ -40,20 +40,24 @@ import AuthLayout from "@/features/auth/components/layout/AuthLayout.vue";
 import { useForm } from '@inertiajs/vue3';
 import AppButton from "@/core/components/ui/form/AppButton.vue";
 import InputBlock from "@/core/components/ui/form/InputBlock.vue";
+import {reactive} from "vue";
 
 const form = useForm({
-    email: '',
+    login: '',
     password: '',
 });
+
+const errors = reactive([])
 
 const submit = () => {
     form.post('/login', {
         onFinish: () => {
-            form.email = '';
+            form.login = '';
             form.password = '';
         },
-        onError: (errors) => {
-            console.log('Ошибки при авторизации:', errors);
+        onError: (err) => {
+            errors = err
+            console.log('Ошибки при авторизации:', err);
         },
         onSuccess: () => {
             console.log('Авторизация успешна');

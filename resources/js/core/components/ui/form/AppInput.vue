@@ -38,21 +38,20 @@ export default {
 </template>
 
 <style scoped lang="scss">
-@mixin default-border($border-color: rgba(21, 21, 21, 0.08), $border-radius: 12px){
-    border: 1px solid $border-color;
-    border-radius: $border-radius;
-}
 
 .input{
-    @include default-border(rgba(24,24,24,.08), 8px);
+    border: 1px solid #DCE4EA;
+    border-radius: 6px;
 
-    font-size: 13px;
+    font-size: 12px;
+    font-weight: 400;
     width: 100%;
-    padding: 10px 11px;
+    padding: 5px 14px;
     transition: all .2s linear;
+    outline: none;
 
-    &:focus, &:hover{
-        border-color:#151515;
+    &:focus, &:active, &:hover{
+        border-color:#339AF0;
     }
 }
 
